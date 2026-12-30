@@ -110,16 +110,26 @@ class Peca:
         if not fecha:
             s.face(aneis[0], cor, mat); s.face(aneis[-1], cor, mat)
 
-    def torno(s, perfil, x=0, y=0, z=0, r=(0, 0, 0), n=12, mat=FOSCO, e=1.0, fecha=False):
-        """Peça de torno: (raio, altura, cor do trecho até o próximo). fecha = o último liga no primeiro, como um anel."""
+    def torno(s, perfil, x=0, y=0, z=0, r=(0, 0, 0), n=12, mat=FOSCO, e=1.0, fecha=False, sx=1.0, sz=1.0, onda=(), trama=None):
+        """Peça de torno: (raio, altura, cor do trecho até o próximo). fecha = o último liga no primeiro, como um anel.
+        sx e sz achatam. onda = anéis com gomos. trama = segunda cor, em xadrez."""
         m = onde((x, y, z), r)
-        aneis = [[s.b.verts.new(m @ Vector((math.cos(a) * q[0] * e, q[1] * e, math.sin(a) * q[0] * e))) for a in ((k + 0.5) / n * math.tau for k in range(n))] for q in perfil]
-        for q, a, b in zip(perfil, aneis, aneis[1:] + (aneis[:1] if fecha else [])):
+        aneis = [[s.b.verts.new(m @ Vector((math.cos(a) * q[0] * g * e * sx, q[1] * e, math.sin(a) * q[0] * g * e * sz)))
+                  for a, g in (((k + 0.5) / n * math.tau, 0.94 if i in onda and k % 2 else 1) for k in range(n))] for i, q in enumerate(perfil)]
+        for i, (q, a, b) in enumerate(zip(perfil, aneis, aneis[1:] + (aneis[:1] if fecha else []))):
             for k in range(n):
-                s.face((a[k], b[k], b[(k + 1) % n], a[(k + 1) % n]), q[2], mat)
+                s.face((a[k], b[k], b[(k + 1) % n], a[(k + 1) % n]), trama if trama and (i + k) % 2 else q[2], mat)
         if not fecha:
             s.face(aneis[0], perfil[0][2], mat)
             s.face(aneis[-1], perfil[-1][2], mat)
+
+    def casco(s, aneis, n=8, mat=FOSCO):
+        """Corpo deitado no eixo z: lista de (z, altura do meio, meia largura, meia altura, cor até o próximo)."""
+        vs = [[s.b.verts.new((math.cos(a) * rx, y + math.sin(a) * ry, z)) for a in ((k + 0.5) / n * math.tau for k in range(n))] for z, y, rx, ry, _ in aneis]
+        for q, a, b in zip(aneis, vs, vs[1:]):
+            for k in range(n):
+                s.face((a[k], b[k], b[(k + 1) % n], a[(k + 1) % n]), cor_de(q[4], 0.05), mat)
+        s.face(vs[0], aneis[0][4], mat); s.face(vs[-1], aneis[-1][4], mat)
 
     def prisma(s, pts, e, cor, x=0, y=0, z=0, r=(0, 0, 0), mat=FOSCO, v=0.0):
         """Desenho em x e y, com espessura e no eixo z."""
@@ -138,8 +148,9 @@ class Peca:
         for l in f.loops:
             l[s.cor] = c
 
-    def letras(s, t, x, y, z, larg, torto=1.0, frente=OXI, sombra=OURO, vao=0.07, sobra=0.02):
-        """Letreiro pintado à mão, virado para +z: cada letra com a sua sombra. larg = largura da palavra."""
+    def letras(s, t, x, y, z, larg, torto=1.0, frente=OXI, sombra=OURO, vao=0.07, sobra=0.02, m0=Matrix()):
+        """Letreiro pintado à mão, virado para +z: cada letra com a sua sombra. larg = largura da palavra.
+        m0 leva o letreiro pronto para outro lado."""
         fonte = bpy.data.fonts.load(FONTE, check_existing=True)
         malhas = []
         for l in t:
@@ -157,8 +168,8 @@ class Peca:
         for me, a, b, meio in malhas:
             w = (b - a) * k
             m = onde((px + w / 2, y + rr(-0.03, 0.03) * k * torto, z), (0, 0, rr(-3, 3) * torto)) @ Matrix.Scale(k, 4) @ Matrix.Translation((-(a + b) / 2, -meio, 0))
-            for cor, d, dz in ((sombra, sobra * k * 1.6, 0.0), (frente, 0, 0.006)):
-                vs = [s.b.verts.new(Matrix.Translation((d, -d, dz)) @ m @ v.co) for v in me.vertices]
+            for cor, d, dz in ((sombra, sobra * k * 1.6, 0.0), (frente, 0, 0.006))[0 if sombra else 1:]:
+                vs = [s.b.verts.new(m0 @ Matrix.Translation((d, -d, dz)) @ m @ v.co) for v in me.vertices]
                 for f in me.polygons:
                     s.face([vs[i] for i in f.vertices], cor)
             px += w + vao * k
