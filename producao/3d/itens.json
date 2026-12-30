@@ -1,0 +1,322 @@
+{
+ "pasta": "modelos/fazenda/inicio",
+ "lotes": {
+  "1": "Já existe no jogo com forma simples. Medidas fechadas.",
+  "2": "Próxima etapa, ainda em proposta. Medidas podem mudar um pouco."
+ },
+ "itens": [
+  {
+   "nome": "balde",
+   "lote": 1,
+   "medida_m": [
+    0.38,
+    0.5,
+    0.38
+   ],
+   "max_triangulos": 700,
+   "partes": {
+    "corpo": "tudo que não se mexe",
+    "leite": "disco do leite. Origem no centro dele; o jogo sobe de y 0,03 a 0,27 e muda a largura"
+   },
+   "o_que_e": "Balde de lata do começo. O balde de 10 L é o mesmo, maior",
+   "partir_de": "Formas.balde; metal do posto_1",
+   "foto": "3_vaca_estaca.jpg"
+  },
+  {
+   "nome": "carrinho",
+   "lote": 1,
+   "medida_m": [
+    0.78,
+    1.0,
+    2.0
+   ],
+   "max_triangulos": 1800,
+   "partes": {
+    "corpo": "tudo que não se mexe",
+    "roda": "gira no eixo X. Origem em (0, 0,23, -0,62)",
+    "tampa_0": "tampa do latão da frente (z -0,38)",
+    "tampa_1": "tampa do meio (z -0,01)",
+    "tampa_2": "tampa de trás (z 0,36)"
+   },
+   "o_que_e": "Carrinho de mão com 3 latões de leite. Roda na frente, cabos para trás. As tampas trocam de cor quando enche",
+   "partir_de": "Formas.carrinho; premios/12_carroca",
+   "foto": "8_carrinho.jpg"
+  },
+  {
+   "nome": "caixote",
+   "lote": 1,
+   "medida_m": [
+    0.74,
+    0.17,
+    0.5
+   ],
+   "max_triangulos": 400,
+   "partes": {
+    "corpo": "tudo que não se mexe"
+   },
+   "o_que_e": "Caixote aberto que leva 6 potes, em 2 fileiras de 3. O fundo de dentro fica em y 0,04",
+   "partir_de": "Formas.caixote; mao/pote",
+   "foto": "10b_caixa.jpg"
+  },
+  {
+   "nome": "venda",
+   "lote": 1,
+   "medida_m": [
+    5.2,
+    3.95,
+    3.6
+   ],
+   "max_triangulos": 4500,
+   "partes": {
+    "corpo": "tudo que não se mexe",
+    "letreiro": "a palavra VENDA na placa, só na frente"
+   },
+   "o_que_e": "Venda de beira de estrada: balcão, toldo listrado, prateleiras com produtos e placa. O balcão tem o topo em y 1,06. Deixe livre o lugar do vendedor em (0,3, 0,6, -0,55), com 0,8 m de largura. A frente aqui é +Z",
+   "partir_de": "Formas.venda; casa_1 e celeiro_1",
+   "foto": "5_venda.jpg"
+  },
+  {
+   "nome": "cozinha",
+   "lote": 1,
+   "medida_m": [
+    3.4,
+    3.0,
+    2.3
+   ],
+   "max_triangulos": 3500,
+   "partes": {
+    "corpo": "tudo que não se mexe",
+    "fogo": "brasa na boca do fogão. Material faz_luz_ffe08a. O jogo liga e desliga",
+    "letreiro": "a palavra COZINHA, só na frente"
+   },
+   "o_que_e": "Fogão a lenha coberto, na varanda. Tampo em y 0,88, com lugar para a panela em (-0,15, 0,88, 0). À esquerda, bancada com topo em y 0,8 para 6 potes, centro em (-1,45, 0,8, 0). A frente aqui é +Z",
+   "partir_de": "Formas.fogao; casa_1",
+   "foto": "9_cozinha.jpg"
+  },
+  {
+   "nome": "panela_pequena",
+   "lote": 1,
+   "medida_m": [
+    0.68,
+    0.26,
+    0.46
+   ],
+   "max_triangulos": 500,
+   "partes": {
+    "corpo": "tudo que não se mexe",
+    "leite": "disco em y 0,21",
+    "colher": "gira no eixo Y. Origem no centro da panela, em y 0,21"
+   },
+   "o_que_e": "Panela de ferro, sem tampa, com 2 alças",
+   "partir_de": "Formas.panela",
+   "fora_da_medida": [
+    "colher"
+   ]
+  },
+  {
+   "nome": "panela_grande",
+   "lote": 1,
+   "medida_m": [
+    0.94,
+    0.42,
+    0.72
+   ],
+   "max_triangulos": 600,
+   "partes": {
+    "corpo": "tudo que não se mexe",
+    "leite": "disco em y 0,34",
+    "colher": "gira no eixo Y. Origem no centro da panela, em y 0,34"
+   },
+   "o_que_e": "Panelão de alumínio. Tem que parecer outra compra, e não a mesma maior",
+   "partir_de": "Formas.panela",
+   "fora_da_medida": [
+    "colher"
+   ],
+   "foto": "9_cozinha.jpg"
+  },
+  {
+   "nome": "ordenhadeira",
+   "lote": 1,
+   "medida_m": [
+    0.95,
+    0.8,
+    0.75
+   ],
+   "max_triangulos": 2200,
+   "partes": {
+    "corpo": "tudo que não se mexe",
+    "roda": "volante do motor. Gira no eixo Z. Origem em (-0,2, 0,35, 0,3)",
+    "mangueira": "do latão até a teta da vaca em (-1,7, 0,52, -0,48), com 4 teteiras"
+   },
+   "o_que_e": "A primeira máquina do jogo: motor, volante e latão sobre um estrado. É o prêmio dos primeiros minutos, merece capricho",
+   "partir_de": "Formas.ordenhadeira; posto_1 e maquina_1",
+   "fora_da_medida": [
+    "mangueira"
+   ],
+   "foto": "11_ordenhadeira.jpg"
+  },
+  {
+   "nome": "banquinho",
+   "lote": 1,
+   "medida_m": [
+    0.5,
+    0.39,
+    0.5
+   ],
+   "max_triangulos": 250,
+   "partes": {
+    "corpo": "tudo que não se mexe"
+   },
+   "o_que_e": "Banquinho de ordenha, com 3 pés",
+   "partir_de": "Formas.banquinho"
+  },
+  {
+   "nome": "estaca",
+   "lote": 1,
+   "medida_m": [
+    0.24,
+    1.05,
+    0.24
+   ],
+   "max_triangulos": 250,
+   "partes": {
+    "corpo": "tudo que não se mexe"
+   },
+   "o_que_e": "Estaca fincada, um pouco torta, com o nó da corda em y 0,7. A corda até a vaca continua feita no código",
+   "partir_de": "Formas.estaca; cerca_1",
+   "foto": "3_vaca_estaca.jpg"
+  },
+  {
+   "nome": "corda",
+   "lote": 1,
+   "medida_m": [
+    0.3,
+    0.3,
+    0.12
+   ],
+   "max_triangulos": 600,
+   "partes": {
+    "corpo": "tudo que não se mexe"
+   },
+   "o_que_e": "Corda enrolada na mão. Origem no centro",
+   "partir_de": "Formas.laco",
+   "base_no_chao": false
+  },
+  {
+   "nome": "galinheiro",
+   "lote": 2,
+   "medida_m": [
+    4.0,
+    2.8,
+    3.5
+   ],
+   "max_triangulos": 3000,
+   "partes": {
+    "corpo": "tudo que não se mexe",
+    "ovo_1": "ovo no ninho. O jogo mostra e esconde",
+    "ovo_2": "ovo no ninho. O jogo mostra e esconde",
+    "ovo_3": "ovo no ninho. O jogo mostra e esconde",
+    "ovo_4": "ovo no ninho. O jogo mostra e esconde",
+    "ovo_5": "ovo no ninho. O jogo mostra e esconde",
+    "ovo_6": "ovo no ninho. O jogo mostra e esconde"
+   },
+   "o_que_e": "Galinheiro pequeno, de usar. Ninhos na frente, na altura da mão (y 0,9 a 1,2), com 6 ovos à vista. Sem galinha dentro do modelo",
+   "partir_de": "premios/08_galinheiro, que é de enfeite e maior"
+  },
+  {
+   "nome": "galinha",
+   "lote": 2,
+   "medida_m": [
+    0.28,
+    0.42,
+    0.45
+   ],
+   "max_triangulos": 700,
+   "partes": {
+    "corpo": "com asas e rabo",
+    "cabeca": "com crista e bico. Origem no pescoço, para bicar",
+    "pe_e": "origem no quadril",
+    "pe_d": "origem no quadril"
+   },
+   "o_que_e": "Galinha caipira. Sem esqueleto: o jogo gira as partes",
+   "partir_de": "a galinha não existe nos pacotes atuais; siga as facetas da vaca (Cow.fbx)"
+  },
+  {
+   "nome": "cesta",
+   "lote": 2,
+   "medida_m": [
+    0.5,
+    0.42,
+    0.38
+   ],
+   "max_triangulos": 900,
+   "partes": {
+    "corpo": "tudo que não se mexe",
+    "ovo_1": "ovo na cesta. O jogo mostra e esconde",
+    "ovo_2": "ovo na cesta. O jogo mostra e esconde",
+    "ovo_3": "ovo na cesta. O jogo mostra e esconde",
+    "ovo_4": "ovo na cesta. O jogo mostra e esconde",
+    "ovo_5": "ovo na cesta. O jogo mostra e esconde",
+    "ovo_6": "ovo na cesta. O jogo mostra e esconde"
+   },
+   "o_que_e": "Cesta de palha com alça, para levar os ovos na mão",
+   "partir_de": "caixote e corda, deste pedido"
+  },
+  {
+   "nome": "pote_ovo",
+   "lote": 2,
+   "medida_m": [
+    0.35,
+    0.42,
+    0.33
+   ],
+   "max_triangulos": 350,
+   "partes": {
+    "corpo": "tudo que não se mexe"
+   },
+   "o_que_e": "O pote de whey com ovo, que vale mais. Mesma forma e mesma origem do pote atual, com a faixa em #d9a93a e um ovo no rótulo. Precisa ser reconhecido de longe",
+   "partir_de": "mao/pote",
+   "base_no_chao": false
+  },
+  {
+   "nome": "mexedor",
+   "lote": 2,
+   "medida_m": [
+    1.1,
+    1.1,
+    0.8
+   ],
+   "max_triangulos": 1500,
+   "partes": {
+    "corpo": "tudo que não se mexe",
+    "roda": "engrenagem. Gira no eixo Z",
+    "pa": "pá que entra na panela. Gira no eixo Y, no centro"
+   },
+   "o_que_e": "Motor com braço que mexe a panela grande sozinho. A origem é o centro do fundo da panela, e os pés apoiam no tampo do fogão. Deixe o meio livre: a panela tem 0,94 m com as alças",
+   "partir_de": "maquina_1",
+   "fora_da_medida": [
+    "pa"
+   ]
+  },
+  {
+   "nome": "caminhonete",
+   "lote": 2,
+   "medida_m": [
+    1.95,
+    2.0,
+    4.6
+   ],
+   "max_triangulos": 3500,
+   "partes": {
+    "corpo": "tudo que não se mexe",
+    "roda_fe": "frente esquerda. Gira no eixo X",
+    "roda_fd": "frente direita",
+    "roda_te": "trás esquerda",
+    "roda_td": "trás direita",
+    "letreiro": "WHEY nas portas"
+   },
+   "o_que_e": "O primeiro caminhão: caminhonete velha com caçamba de madeira, para uns 30 potes. Deve parecer o avô do caminhao_1",
+   "partir_de": "pecas/caminhao_1, com 7,84 m"
+  }
+ ]
+}

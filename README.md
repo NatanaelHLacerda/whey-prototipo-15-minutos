@@ -26,3 +26,7 @@ O código do protótipo está em `prototipo/`. O resto é a base da versão 0.32
 ## Levar para o jogo
 
 Para quem programa: [`producao/README.md`](producao/README.md) diz o que mudou e tem o script que atualiza o protótipo dentro do jogo, passo a passo.
+
+## Modelos 3D
+
+Para quem modela: [`producao/3d/README.md`](producao/3d/README.md) é o pedido, com medidas, partes, cores e um conferidor.
