@@ -11,12 +11,18 @@ Na primeira vez ele baixa o Godot 4.7.2 do site oficial e prepara os modelos. De
 
 ## Controles
 
-- W A S D ou setas: andar. Mouse: olhar.
-- Botões do mouse na vaca, alternando esquerdo e direito: ordenhar.
-- E: vender, abrir a loja e pôr leite na panela.
-- Segurar o botão do mouse na panela: mexer.
+- W A S D ou setas: andar. Shift: correr. Espaço: pular. Mouse: olhar.
+- 1 balde, 2 caixa de whey, 3 carrinho, 4 corda. A roda do mouse também troca.
+- Na vaca e na panela, alternar os botões esquerdo e direito: quanto mais rápido, mais rende.
+- E: vender o que está na mão, abrir a loja, pôr leite na panela e pegar os potes.
+- Corda na mão e E na vaca: levar para outro lugar. R gira, E põe, botão direito devolve.
+- O rodapé mostra os comandos de cada lugar.
 - Esc: parar e ajustar a velocidade do mouse.
 
 O tempo de cada compra fica em `%APPDATA%\Godot\app_userdata\Whey prototipo 15 minutos\testes`.
 
 O código do protótipo está em `prototipo/`. O resto é a base da versão 0.32.0 do jogo.
+
+## Levar para o jogo
+
+Para quem programa: [`producao/README.md`](producao/README.md) diz o que mudou e tem o script que atualiza o protótipo dentro do jogo, passo a passo.
