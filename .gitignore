@@ -1,0 +1,19 @@
+.godot/
+.import/
+*.translation
+export_presets.cfg
+builds/
+__pycache__/
+site/versao.json
+site/arquivos/
+
+# não fazem parte do protótipo
+/aws/
+/servidor/
+/site/
+/lancador/
+/docs/
+/ferramentas/
+/testes/
+# o Godot que o JOGAR.bat baixa
+/godot/
