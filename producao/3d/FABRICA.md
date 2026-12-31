@@ -1,6 +1,6 @@
-# Modelos da fábrica: lotes 3 a 5
+# Modelos da fábrica: lotes 3 a 6
 
-São 66 modelos em `modelos/fazenda/fabrica/`. A lista, com medida, espaço no terreno e partes, está em [`itens_fabrica.json`](itens_fabrica.json). Para conferir: `python producao/3d/conferir_fabrica.py`. Para refazer: os scripts `lote3.py`, `lote4.py` e `lote5.py`, em `blender/`.
+São 71 modelos em `modelos/fazenda/fabrica/`. A lista, com medida, espaço no terreno e partes, está em [`itens_fabrica.json`](itens_fabrica.json). Para conferir: `python producao/3d/conferir_fabrica.py`. Para refazer: os scripts `lote3.py` a `lote6.py`, em `blender/`.
 
 Seguem as mesmas regras de cor, material e eixo do [`README.md`](README.md). O número no fim do nome é o nível.
 
@@ -28,3 +28,21 @@ Seguem as mesmas regras de cor, material e eixo do [`README.md`](README.md). O n
 | `ponteiro_1` a `ponteiro_3` e `luz_1` a `luz_6`, no painel | Girar o ponteiro no eixo z e trocar a cor da luz |
 
 As plantas são modelos à parte (`plantas_milho`, `plantas_soja` e `plantas_amendoim`) e servem nos 5 níveis da lavoura, na mesma posição dela. Para crescer, aumente a escala da parte `corpo`: a origem fica na terra.
+
+## Curral, a moradia da vaca
+
+| Modelo | Espaço | Vacas no total | Vacas à vista |
+|---|---|---|---|
+| `curral_1`, baia individual | 3 x 3 m | 1 | 1 |
+| `curral_2`, curral | 6 x 6 m | 10 | 4 |
+| `curral_3`, curral grande | 8 x 8 m | 30 | 6 |
+| `curral_4`, estábulo | 9 x 9 m | 70 | 8 |
+| `curral_5`, galpão leiteiro | 10 x 10 m | 150 | 10 |
+
+- **Vacas:** não fazem parte do modelo. `vacas_x_y_z_giro`, no JSON, diz onde pôr cada uma e quantos graus girar no eixo y.
+- **Total:** a tábua verde embaixo do letreiro é lisa, para o jogo escrever o número. O meio dela está em `lugar_do_total`, virado para -z. O nível 1 não tem essa tábua.
+- **Leite:** sai pelo cano amarelo em -z, em x 0 nos níveis 1 e 4 e em x -0,5 nos níveis 2, 3 e 5.
+- **Nível 1:** vaca, cocho e saída ficam no mesmo lugar do `pecas/cercado_1`.
+- **`racao` e `racao_*`:** baixar pela escala em y, como no cercado atual.
+- **`telhado`:** é parte solta. Dá para esconder quando a câmera chega perto.
+- **`porteira` e `porteira_*`:** giram no eixo y, com a dobradiça na origem.
