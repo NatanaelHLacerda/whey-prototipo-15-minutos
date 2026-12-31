@@ -1,6 +1,6 @@
 """Formas, cores e exportação dos modelos do começo do jogo.
 Medidas em metros, no eixo do Godot: x = largura, y = altura, z = fundo. A frente é -z."""
-import bpy, bmesh, math, os, random
+import bpy, bmesh, math, os, random, sys
 from mathutils import Matrix, Vector
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
